@@ -1,0 +1,113 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h1 class="h3 mb-0">
+                <i class="fas fa-bell text-primary me-2"></i>
+                Alertas del Sistema
+            </h1>
+        </div>
+        <div class="col-md-6 text-end">
+            <button class="btn btn-outline-success" onclick="markAllAsRead()">
+                <i class="fas fa-check-double me-2"></i> Marcar todas como leídas
+            </button>
+        </div>
+    </div>
+    
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <select class="form-select" id="tipoFilter">
+                        <option value="">Todos los tipos</option>
+                        <option value="Stock Bajo">Stock Bajo</option>
+                        <option value="Vencimiento Próximo">Vencimiento Próximo</option>
+                        <option value="Producto Vencido">Producto Vencido</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="prioridadFilter">
+                        <option value="">Todas las prioridades</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Media">Media</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="estadoFilter">
+                        <option value="no_leida">No leídas</option>
+                        <option value="leida">Leídas</option>
+                        <option value="">Todas</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-outline-primary w-100" onclick="filterAlerts()">
+                        <i class="fas fa-filter me-2"></i> Filtrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-1">Alertas No Leídas</p>
+                            <h3 class="mb-0 text-danger" id="alertasNoLeidas">0</h3>
+                        </div>
+                        <div class="stat-icon bg-danger">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-1">Prioridad Alta</p>
+                            <h3 class="mb-0 text-warning" id="alertasAlta">0</h3>
+                        </div>
+                        <div class="stat-icon bg-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <p class="text-muted mb-1">Stock Bajo</p>
+                            <h3 class="mb-0 text-info" id="alertasStock">0</h3>
+                        </div>
+                        <div class="stat-icon bg-info">
+                            <i class="fas fa-boxes"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="alertsContainer">
+        <div class="text-center py-5">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/alerts.js"></script>
+
+<%- include('partials/footer') %>

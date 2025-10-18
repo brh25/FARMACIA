@@ -1,0 +1,161 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar') %>
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h1 class="h3 mb-0">
+                <i class="fas fa-pills text-primary me-2"></i>
+                Gestión de Productos
+            </h1>
+        </div>
+        <div class="col-md-6 text-end">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal" onclick="resetProductForm()">
+                <i class="fas fa-plus me-2"></i> Nuevo Producto
+            </button>
+        </div>
+    </div>
+    
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Buscar productos...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="categoryFilter">
+                        <option value="">Todas las categorías</option>
+                        <option value="Medicamentos">Medicamentos</option>
+                        <option value="Cuidado Personal">Cuidado Personal</option>
+                        <option value="Vitaminas">Vitaminas</option>
+                        <option value="Primeros Auxilios">Primeros Auxilios</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-outline-primary w-100" onclick="filterProducts()">
+                        <i class="fas fa-filter me-2"></i> Filtrar
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-outline-warning w-100" onclick="showLowStockProducts()">
+                        <i class="fas fa-exclamation-triangle me-2"></i> Stock Bajo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Stock Mínimo</th>
+                            <th>Proveedor</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <tr>
+                            <td colspan="8" class="text-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Cargando...</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="productModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="productModalTitle">Nuevo Producto</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="productForm">
+                <div class="modal-body">
+                    <input type="hidden" id="productId">
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nombre" class="form-label">Nombre *</label>
+                            <input type="text" class="form-control" id="nombre" required>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="categoria" class="form-label">Categoría *</label>
+                            <select class="form-select" id="categoria" required>
+                                <option value="">Seleccionar...</option>
+                                <option value="Medicamentos">Medicamentos</option>
+                                <option value="Cuidado Personal">Cuidado Personal</option>
+                                <option value="Vitaminas">Vitaminas</option>
+                                <option value="Primeros Auxilios">Primeros Auxilios</option>
+                                <option value="Otros">Otros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="descripcion" class="form-label">Descripción *</label>
+                            <textarea class="form-control" id="descripcion" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label for="precio" class="form-label">Precio (S/) *</label>
+                            <input type="number" class="form-control" id="precio" step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label for="stock" class="form-label">Stock *</label>
+                            <input type="number" class="form-control" id="stock" min="0" required>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label for="stockMinimo" class="form-label">Stock Mínimo *</label>
+                            <input type="number" class="form-control" id="stockMinimo" min="0" required>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="proveedor" class="form-label">Proveedor *</label>
+                            <input type="text" class="form-control" id="proveedor" required>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="codigoBarras" class="form-label">Código de Barras</label>
+                            <input type="text" class="form-control" id="codigoBarras">
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <label for="fechaVencimiento" class="form-label">Fecha de Vencimiento</label>
+                            <input type="date" class="form-control" id="fechaVencimiento">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="/js/products.js"></script>
+
+<%- include('partials/footer') %>
